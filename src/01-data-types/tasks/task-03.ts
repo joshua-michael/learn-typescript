@@ -9,3 +9,28 @@
  * 
  * display the student data using console.log.
  */
+type Student = {
+    studentId: string;
+    fullName: string;
+    age: number;
+    active: boolean;
+};
+
+let student1: Student = {
+    studentId: "ST001",
+    fullName: "Nadia",
+    age: 16,
+    active: true
+};
+let student2: Student = {
+    studentId: "ST002",
+    fullName: "Andi",
+    age: 17,
+    active: true
+};
+let student3: Student = {
+    studentId: "ST003",
+    fullName: "Siti",
+    age: 15,
+    active: false
+};

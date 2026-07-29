@@ -33,3 +33,21 @@
  * - Calculate the remaining scholarship budget.
  * - Display whether the student is accepted.
  */
+const StudentName : string = "Alya Putri";
+const GPA : number = 3.89;
+const FamilyIncome : number = 4200000 ;
+const CompetitionCount : number = 4;
+const DisciplinaryRecord : boolean = false ;
+const DocumentsComplete : boolean = true ;
+
+const scholarship: boolean = GPA >= 3.75 && FamilyIncome < 5000000 && CompetitionCount >= 3 && !DisciplinaryRecord && DocumentsComplete;
+
+const scholarshipAmount: number = scholarship ? 12000000 : 0;
+
+const totalBudget: number = 500000000;
+const remainingBudget: number = totalBudget - scholarshipAmount;
+
+console.log(`Student:`, StudentName);
+console.log(`Accepted:`,scholarship);
+console.log(`Scholarship Amount:`,scholarshipAmount);
+console.log(`Remaining Budget:` , remainingBudget);

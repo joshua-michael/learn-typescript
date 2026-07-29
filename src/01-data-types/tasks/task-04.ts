@@ -10,3 +10,43 @@
  * 
  * display the book data using console.log.
  */
+
+type Book = {
+  isbn: string;
+  title: string;
+  author: string;
+  pages: number;
+  category: string;
+  available: boolean;
+};
+
+const book1: Book = {
+  isbn: "1",
+  title: "Laskar Pelangi",
+  author: "Andrea",
+  pages: 529,
+  category: "Novel",
+  available: true,
+};
+
+const book2: Book = {
+  isbn: "2",
+  title: "Negeri 5 Menara",
+  author: "Ahmad",
+  pages: 423,
+  category: "Novel",
+  available: false,
+};
+
+const book3: Book = {
+  isbn: "3",
+  title: "Filosofi Kopi",
+  author: "Dewi",
+  pages: 134,
+  category: "Kumpulan Cerpen",
+  available: true,
+};
+
+console.log(book1);
+console.log(book2);
+console.log(book3);

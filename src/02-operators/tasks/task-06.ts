@@ -13,3 +13,26 @@
  * - Discount amount
  * - Final payment
  */
+const ratePerHour: number = 8000;
+
+const hoursUsed: number = 7;
+const minutesUsed: number = 35;
+
+const totalMinutes: number = (hoursUsed * 60) + minutesUsed;
+
+const remainingMinutes: number = totalMinutes % 60;
+
+const billedHours: number = Math.ceil(totalMinutes / 60);
+
+const paymentBeforeDiscount: number = billedHours * ratePerHour;
+
+const discount: number = billedHours > 5 ? paymentBeforeDiscount * 0.15 : 0;
+
+const finalPayment: number = paymentBeforeDiscount - discount;
+
+console.log("Total Playing Time (minutes):", totalMinutes);
+console.log("Remaining Minutes:", remainingMinutes);
+console.log("Billed Hours:", billedHours);
+console.log("Payment Before Discount: Rp" + paymentBeforeDiscount);
+console.log("Discount Amount: Rp" + discount);
+console.log("Final Payment: Rp" + finalPayment);

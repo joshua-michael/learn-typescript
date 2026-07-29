@@ -14,3 +14,19 @@
  * 4. Declare all variables in TypeScript.
  * 5. Display the product data using console.log.
  */
+
+let productName: string = "Mechanical Keyboard RGB";
+let productCode: string = "KBR-001";
+let originalPrice: number = 850000;
+let discount: number = 25;
+let quantity: number = 2;
+let premiumMember: boolean = true;
+let stock: number = 18;
+
+console.log("Product Name:", productName);
+console.log("Product Code:", productCode);
+console.log("Original Price:", originalPrice);
+console.log("Discount:", discount);
+console.log("Quantity:", quantity);
+console.log("Premium Member:", premiumMember);
+console.log("Stock:", stock);

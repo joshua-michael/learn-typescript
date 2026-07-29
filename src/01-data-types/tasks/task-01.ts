@@ -14,3 +14,19 @@
  * 3. Create the variable declarations using TypeScript.
  * 4. Display the student data using console.log.
  */
+
+let Nama: string = "Nadia Putri";
+let studentID: string = "ST2026045";
+let assignments: number = 88.5;
+let midtermExam: number = 84;
+let finalExam: number = 91.5;
+let attendance: number = 100;
+let extracurricularActivities: boolean = true;
+
+console.log("Nama siswa:", Nama);
+console.log("ID Siswa:", studentID);
+console.log("Nilai Tugas:", assignments);
+console.log("Nilai Ujian Tengah Semester:", midtermExam);
+console.log("Nilai Ujian Akhir Semester:", finalExam);
+console.log("Nilai Kehadiran:", attendance);
+console.log("Kegiatan Ekstrakurikuler:", extracurricularActivities);

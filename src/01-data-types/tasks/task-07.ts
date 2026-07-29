@@ -11,3 +11,55 @@
  * 
  * display the registration data using console.log.
  */
+ 
+type Registration = {
+  studentID: string;
+  fullName: string;
+  gradeLevel: number;
+  courseID: string;
+  courseTitle: string;
+  instructorName: string;
+  totalLearningHours: number;
+  registrationDate: string;
+  paymentCompleted: boolean;
+};
+
+const registration1: Registration = {
+  studentID: "S001",
+  fullName: "Alice Johnson",
+  gradeLevel: 11,
+  courseID: "C101",
+  courseTitle: "TypeScript Basics",
+  instructorName: "Mr. David",
+  totalLearningHours: 40,
+  registrationDate: "2026-07-27",
+  paymentCompleted: true,
+};
+
+const registration2: Registration = {
+  studentID: "S002",
+  fullName: "Fadhil",
+  gradeLevel: 12,
+  courseID: "C102",
+  courseTitle: "JavaScript Advanced",
+  instructorName: "Mrs. Sarah",
+  totalLearningHours: 50,
+  registrationDate: "2026-07-27",
+  paymentCompleted: true,
+};
+
+const registration3: Registration = {
+  studentID: "S003",
+  fullName: "Joshua",
+  gradeLevel: 10,
+  courseID: "C103",
+  courseTitle: "Python Programming",
+  instructorName: "Mr. Michael",
+  totalLearningHours: 45,
+  registrationDate: "2026-07-27",
+  paymentCompleted: false,
+};
+
+console.log(registration1);
+console.log(registration2);
+console.log(registration3);

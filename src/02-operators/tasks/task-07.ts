@@ -21,3 +21,26 @@
  * - Final payment
  * - Whether the guest is eligible for free breakfast
  */
+const RoomPricePerNight: number = 650000;
+const NightsStayed: number = 4;
+const ServiceCharge: number = 120000;
+const TaxRate: number = 0.11;
+const VIPMember: boolean = true;
+
+const roomSubtotal = RoomPricePerNight * NightsStayed;
+
+const discount = VIPMember ? roomSubtotal * 0.12 : 0;
+
+const discountedRoomPrice = roomSubtotal - discount;
+
+const tax = discountedRoomPrice * TaxRate;
+
+const finalPayment = discountedRoomPrice + ServiceCharge + tax;
+
+const freeBreakfast = NightsStayed >= 3 || VIPMember;
+
+console.log("Room Subtotal:", roomSubtotal);
+console.log("Discount:", discount);
+console.log("Tax:", tax);
+console.log("Final Payment:", finalPayment);
+console.log("Free Breakfast:", freeBreakfast ? "Yes" : "No");
