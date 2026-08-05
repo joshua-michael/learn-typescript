@@ -26,3 +26,33 @@ const students = [
     { name: "Gita", score: 92 },
     { name: "Hana", score: 67 }
 ];
+
+let Astud : number = 0;
+let Bstud : number = 0;
+let Cstud : number = 0;
+let Dstud : number = 0;
+let Highest : number = 0;
+let Lowest : number = 0;
+let Average : number = 0;
+let totalScore: number = 0;
+
+for(let i=0 ; i<students.length ; i++ ){
+    const student = students[i];
+    if(student.score >= 90 && student.score <= 100){
+        Astud++;
+    }else if(student.score >= 80 && student.score <= 89){
+        Bstud++;
+    }else if(student.score >= 70 && student.score <= 79){
+        Cstud++;
+    }else{
+        Dstud++;
+    }
+    if (student.score > Highest) {
+        Highest = student.score;
+    }
+    if (Lowest === 0 || student.score < Lowest) {
+        Lowest = student.score;
+    }
+    totalScore += student.score;
+}
+Average = totalScore / students.length;

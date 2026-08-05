@@ -34,3 +34,28 @@
  * - Free shipping eligibility
 
  */
+
+const mechanicalKeyboardPrice: number = 850000;
+const wirelessMousePrice: number = 275000;
+const monitorStandPrice: number = 420000;
+
+const mechanicalKeyboardQuantity: number = 1;
+const wirelessMouseQuantity: number = 2;
+const monitorStandQuantity: number = 1;
+
+const voucherValue: number = 100000;
+const isPremiumMember: boolean = true;
+const rewardPointRate: number = 50000; 
+
+const subtotal =
+  mechanicalKeyboardPrice * mechanicalKeyboardQuantity +
+  wirelessMousePrice * wirelessMouseQuantity +
+  monitorStandPrice * monitorStandQuantity;
+
+const membershipDiscount = isPremiumMember ? subtotal * 0.1 : 0;
+const afterMembershipDiscount = subtotal - membershipDiscount;
+const afterVoucher = afterMembershipDiscount - voucherValue;
+const paymentBeforeTax = afterVoucher;
+const vat = paymentBeforeTax * 0.11;
+const finalPayment = paymentBeforeTax + vat;
+const rewardPoints = Math.floor(paymentBeforeTax / rewardPointRate);

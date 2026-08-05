@@ -22,3 +22,25 @@
  * 2. Implement the logic using nested if statements.
  * 3. Display the reservation result.
  */
+const CustomerName: string = "Nadia Putri";
+const PremiumMember: boolean = true;
+const RoomAvailable: boolean = false;
+
+let reservationMessage: string = "";
+
+if (RoomAvailable) {
+  if (PremiumMember) {
+    reservationMessage = `${CustomerName} receives a free room upgrade.`;
+  } else {
+    reservationMessage = `${CustomerName} receives the reserved room.`;
+  }
+} else {
+  if (PremiumMember) {
+    reservationMessage = `${CustomerName} is placed on the priority waiting list.`;
+  } else {
+    reservationMessage = `${CustomerName} is informed that no rooms are available.`;
+  }
+}
+
+console.log(reservationMessage);
+

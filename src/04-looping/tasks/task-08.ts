@@ -1,4 +1,4 @@
-/**
+/**2
  * The warehouse checks customer orders before shipping based on array below.
  * 
  * Business Rules
@@ -21,3 +21,26 @@ const orders = [
   { id: "ORD005", paid: false, stockAvailable: false },
   { id: "ORD006", paid: true, stockAvailable: true }
 ];
+
+let orderReadyShip : number = 0;
+let unpaidOrder : number = 0;
+let waitingOrder : number = 0;
+let OrderId : string[] = [];
+
+for(let i=0 ; i<orders.length ; i++){
+  const order = orders[i];
+  if(order.paid && order.stockAvailable){
+    orderReadyShip++;
+    OrderId.push(order.id);
+  }
+  if(!order.paid){
+    unpaidOrder++;
+  }
+  if(order.paid && !order.stockAvailable){
+    waitingOrder++;
+  }
+}
+console.log("Orders ready to ship:", orderReadyShip);
+console.log("Unpaid orders:", unpaidOrder);
+console.log("Orders waiting for stock:", waitingOrder);
+console.log("Order IDs ready to ship:", OrderId);

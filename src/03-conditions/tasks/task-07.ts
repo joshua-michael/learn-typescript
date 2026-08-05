@@ -30,3 +30,28 @@
  * 2. Implement both screening stages.
  * 3. Display the loan decision.
  */
+const Applicant: string = "Andi Wijaya";
+const MonthlyIncome: number = 10000000;
+const CreditScore: number = 725;
+const ExistingDebt: number = 2500000;
+const PermanentEmployee: boolean = true;
+
+let decision: string = "";
+
+// First screening
+const firstScreening: boolean = MonthlyIncome >= 8000000 && CreditScore >= 700;
+
+// Second screening
+const secondScreening: boolean = ExistingDebt <= (0.3 * MonthlyIncome) && PermanentEmployee;
+
+// Decision rules
+if (firstScreening && secondScreening) {
+    decision = "Loan Approved";
+} else if (firstScreening) {
+    decision = "Manual Review";
+} else {
+    decision = "Loan Rejected";
+}
+
+console.log(`Applicant: ${Applicant}`);
+console.log(`Decision: ${decision}`);

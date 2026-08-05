@@ -24,6 +24,8 @@
  * - Final bill
  * - Green Energy Program eligibility
  */
+
+//penggunaan 300 dapat 0.3 discount
 const PreviousMeter: number = 25640;
 const CurrentMeter: number = 25892;
 const ElectricityPricePerkWh: number = 1650;
@@ -38,12 +40,17 @@ let discountRate = 0;
 if (SolarPanelInstalled) discountRate += 0.20;
 if (EnergySavingMode) discountRate += 0.05;
 
+if(energyConsumption >= 300){
+  discountRate += 0.3;
+}
+
 const discountAmount = electricityBill * discountRate;
 
 const finalBill = electricityBill - discountAmount;
 
 const greenEnergyProgram =
   SolarPanelInstalled && energyConsumption < 300 && EnergySavingMode;
+
 
 console.log("Total Energy Consumption:", energyConsumption, "kWh");
 console.log("Electricity Bill:", electricityBill);

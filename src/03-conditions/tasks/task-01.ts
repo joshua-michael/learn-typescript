@@ -20,3 +20,13 @@
  * will be display "Congratulations! You are eligible to graduate.", 
  * otherwise display "You are not eligible to graduate."
  */
+const studentName: string = "Alya Putri";
+const finalScore: number = 82;
+const attendance: number = 94;
+const tuitionPaid: boolean = true;
+
+if (finalScore >= 75  && attendance >= 90 && tuitionPaid) {
+  console.log("Congratulations" + studentName + "You are eligible to graduate.");
+} else {
+  console.log("Sorry" + studentName + "you are not eligible to graduate.");
+}

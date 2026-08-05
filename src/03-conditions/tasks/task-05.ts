@@ -32,3 +32,32 @@
  *  - Implement the second screening only if the first screening is passed.
  *  - Display the correct result.
  */
+const StudentName: string = "Fajar Hidayat";
+const GPA: number = 3.86;
+const FamilyIncome: number = 4200000;
+const CompetitionCount: number = 4;
+const DisciplinaryRecord: boolean = false;
+const DocumentComplete : boolean = true ;
+
+let screening : string = "";
+
+//first screening GPA ≥ 3.75 Family income < Rp5,000,000
+
+const FirstScreening : boolean = GPA >= 3.75 && FamilyIncome < 5000000;
+
+//second screening Competition participation ≥ 3 No disciplinary violations Administrative documents are complete
+
+const SecondScreening : boolean = CompetitionCount >= 3 && !DisciplinaryRecord && DocumentComplete;
+
+if (FirstScreening) {
+    if (SecondScreening) {
+        screening = "Scholarship Approved";
+    } else {
+        screening = "Passed First Screening, but Failed Second Screening";
+    }
+} else {
+    screening = "Failed First Screening";
+}
+
+console.log(`Student: ${StudentName}`);
+console.log(`Result: ${screening}`);
