@@ -11,7 +11,7 @@
  * Student Tasks
  * Create the following functions:
  */
-const sales = [82000, 75000, 91000, 64000, 880000, 73000, 95000, 800000];
+
 function calculateTotalSales(sales: number[]): number {
     let total = 0;
     for (let i = 0; i < sales.length; i++) {

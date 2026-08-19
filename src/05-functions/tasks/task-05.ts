@@ -17,6 +17,19 @@
  */
 const scores = [82, 75, 91, 64, 88, 73, 95, 80];
 
+const scores = [
+  82,
+  91,
+  76,
+  88,
+  69,
+  94,
+  73,
+  85,
+  79,
+  97
+];
+
 function findHighestScore(scores: number[]): number {
     let highest = scores[0];
     for (let i = 1; i < scores.length; i++) {
