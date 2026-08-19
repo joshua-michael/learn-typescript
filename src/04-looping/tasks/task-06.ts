@@ -41,4 +41,4 @@ AverageStock = TotalInventory/stocks.length;
 console.log("Out of stock = " + OutofStock);
 console.log("Low Stock = "+ LowStock);
 console.log("Safe Stock = "+ SafeStock);
-console.log("Total Inventory")
+console.log("Total Inventory" + TotalInventory);

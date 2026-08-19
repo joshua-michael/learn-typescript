@@ -15,6 +15,10 @@
  * - Calculate the class average score.
  */
 
+type submission = {student: string 
+    submitted:boolean 
+    score:number}
+
 const submissions = [
     { student: "Alya", submitted: true, score: 92 },
     { student: "Budi", submitted: false, score: 0 },
@@ -59,3 +63,4 @@ console.log("Student passed 75+ = " + passed);
 console.log("Student need revise = " + revise);
 console.log("students who did not submit = " + studentnotsubmit);
 console.log("Student who must revise = " + studentmustrevise);
+console.log("Average Score = " + average);
