@@ -1,4 +1,4 @@
-/**
+/**5
  * A company has employee salary data below.
  * The HR department wants to process the same employee data using different rules.
  * For example:
@@ -26,7 +26,7 @@ type Employee = {
     salary: number
     performance: number
 }
-type PERFORMANCE_STATUS = "Exceeds Expectations" | "Meets Expectations" | "Needs Improvement"
+type PERFORMANCE_STATUS = "Exceeds Expectations" | "Meets Expectations" | "Needs Improvement" | "Unsatisfactory"
 type EMPLOYEE_BONUS = Employee & { bonus: number }
 type EMPLOYEE_PERFORMANCE = Employee & { status: PERFORMANCE_STATUS }
 
@@ -41,17 +41,53 @@ const employees: Employee[] = [
 
 function calculateFinalSalary(selectedEmployee: Employee): EMPLOYEE_BONUS {
     // implementation: this function return employee data with bonus and updated final salary
-    return;
+    let bonus = 0
+    const performanceCheck = selectedEmployee.performance
+    let salaryStatus : PERFORMANCE_STATUS = 'Needs Improvement'
+    if(performanceCheck>= 90){
+        bonus = selectedEmployee.salary * 0.15
+        salaryStatus = 'Exceeds Expectations'
+    }else if(performanceCheck >= 80 && performanceCheck <=89){
+        bonus = selectedEmployee.salary * 0.10
+        salaryStatus = 'Meets Expectations'
+    }else if(performanceCheck >= 70 && performanceCheck<=79){
+        bonus = selectedEmployee.salary * 0.05
+        salaryStatus = 'Needs Improvement'
+    }else{
+        bonus = 0
+        salaryStatus = 'Unsatisfactory'
+    }
+    return{
+        ...selectedEmployee, bonus
+    }
 }
 function getPerformanceStatus(selectedEmployee: Employee): EMPLOYEE_PERFORMANCE {
-    return;
+    const performanceCheck = selectedEmployee.performance
+    let salaryStatus : PERFORMANCE_STATUS = 'Needs Improvement'
+    if(performanceCheck>= 90){
+        salaryStatus = 'Exceeds Expectations'
+    }else if(performanceCheck >= 80 && performanceCheck <=89){
+        salaryStatus = 'Meets Expectations'
+    }else if(performanceCheck >= 70 && performanceCheck<=79){
+        salaryStatus = 'Needs Improvement'
+    }else{
+        salaryStatus = 'Unsatisfactory'
+    }
+    return{
+     ...selectedEmployee, status: salaryStatus
+}
 }
 
 function employeeProcess<T>(
     arr: Employee[],
     callback: (employee: Employee) => T
 ): T[] {
-    return;
+    const results: T[]=[]
+    for(let i=0;i<arr.length;i++){
+        const result = callback(arr[i])
+        results.push(result)
+    }
+    return results;
 }
 
 const employeeWithFinalSalary = employeeProcess(employees, calculateFinalSalary)

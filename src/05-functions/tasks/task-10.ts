@@ -34,8 +34,6 @@
  * Reuse existing functions whenever possible
  */
 
-import { emit } from "node:cluster";
-
 const enrollments = [
     {student: "Alya",course: "TypeScript",completed: true,score: 91,duration: 38},
     {student: "Budi",course: "TypeScript",completed: false,score: 45,duration: 12},
@@ -112,10 +110,10 @@ function Passes_score75(data:Enrollment[]):number{
 }
 
 //Course Statistics
-function NumberofStudentsEnrolledinEachCourse(StudentArray: {course: string}[], course: string):number{
+function NumberofStudentsEnrolledinEachCourse(data:Enrollment[], course: string):number{
     let total : number =0;
-    for(let i=0 ; i<StudentArray.length ; i++){
-        if(StudentArray[i].course == course){
+    for(let i=0 ; i<data.length ; i++){
+        if(data[i].course == course){
             total++;
         }
     }

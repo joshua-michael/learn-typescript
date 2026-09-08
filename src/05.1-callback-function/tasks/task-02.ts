@@ -1,4 +1,4 @@
-/**
+/**1
  * Teacher has list of student score:
  */
 const scores = [85, 72, 91, 64, 88];
@@ -26,21 +26,38 @@ const scores = [85, 72, 91, 64, 88];
  */
 
 function processScores(
-    scores: number[],
-    callback: (score: number) => void
+  scores: number[],
+  callback: (score: number) => void
 ): void {
-    // implementation
+  for (const score of scores) {
+    callback(score);
+  }
 }
 
-function printScore(score: number) {
-    // implementation
+function printScore(score: number): void {
+    console.log(`Score: ${score}`);
 }
 
 function showGrade(score: number) {
-    // implementation
+    if (score >= 90) {
+    console.log(`${score} A`);
+  } else if(score >= 80 && score < 90) {
+    console.log(`${score} B`);
+  }else if(score >= 70 && score < 80) {
+    console.log(`${score} C`);
+  }else{
+    console.log(`${score} D`)
+  }
 }
-
+function checkPassing(score: number): void {
+  if (score >= 75) {
+    console.log(`${score} : PASS`);
+  } else {
+    console.log(`${score} : FAIL`);
+  }
+}
 
 // implementation of callback function
 processScores(scores, printScore)
 processScores(scores, showGrade)
+processScores(scores,checkPassing)

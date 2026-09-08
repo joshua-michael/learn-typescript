@@ -1,6 +1,6 @@
-/**
+/**4
  * An e-commerce platform receives orders from customers.
- */
+ *
 
 type Order = {
     id: string
@@ -51,6 +51,18 @@ const orders: Order[] = [
  * 
  */
 
+type Order = {
+    id: string
+    customer: string
+    total: number
+    paid: boolean
+}
+const orders: Order[] = [
+    {id: "ORD001",customer: "Alya",total: 850000,paid: true},
+    {id: "ORD002",customer: "Budi",total: 1250000,paid: false},
+    {id: "ORD003",customer: "Citra",total: 450000,paid: true},
+    {id: "ORD004",customer: "Dimas",total: 2100000,paid: true}];
+
 type SHIPPING_CATEGORY = "FREE SHIPPING" | "STANDARD SHIPPING" | "ECONOMY SHIPPING"
 type ORDER_STATUS = "PAID" | "UNPAID"
 type PaymentStatusOrder = Order & { status: ORDER_STATUS }
@@ -59,21 +71,66 @@ type ShippingCategoryOrder = Order & { shippingStatus: SHIPPING_CATEGORY }
 function getPaymentStatus(selectedOrder: Order): PaymentStatusOrder {
     // implement to determine payment status order
     // this function return order data within status or order
-    return;
+    //const order = selectedOrder.paid ? 'PAID' : 'UNPAID'
+    //return {...selectedOrder, status:paymentStatus};
+    const order = selectedOrder.paid
+    let orderStatus: ORDER_STATUS = "PAID"
+    if (order) {
+        orderStatus = "PAID"
+    } else {
+        orderStatus = "UNPAID"
+    }
+    return{
+        ...selectedOrder, status: orderStatus
+    }
 }
-
 
 function getShippingCategory(selectedOrder: Order): ShippingCategoryOrder {
     // implement to determine shipping category of order
     // this function return order data within shipping cateogory
-    return;
+    /**
+     * let shippingCategory:SHIPPING_CATEGORY = 'ECONOMY SHIPPING'
+     * if(selectedOrder.total >= 1500000){
+     *  shippingCategory (seterusnya mirip logic bawah)}
+     * 
+     * 
+     * return{
+     * ...selectedOrder,
+     * shippingStatus: shippingCategory}
+     */
+    const order = selectedOrder.total
+    let categoryStatus: SHIPPING_CATEGORY = "FREE SHIPPING"
+    if (order >= 1500000) {
+        categoryStatus = "FREE SHIPPING"
+    } else if(order>=500000 && order < 1500000) {
+        categoryStatus = "STANDARD SHIPPING"
+    } else{
+        categoryStatus = "ECONOMY SHIPPING"
+    }
+    return{
+        ...selectedOrder, shippingStatus: categoryStatus
+    }
 }
 
 function processOrder<T>(
     arr: Order[],
     callback: (order: Order) => T): T[] {
-    // implement for callback
-    return;
+    //implement for callback
+    /**
+     * const results = []
+     * arr.forEach(item => {
+     *  const result = callback(item)
+     *  results.push(result)
+     * });
+     * 
+     * withPaymentStatus = processOrder(orders, getPaymentStatus)
+     */
+    const results:T[]=[]
+    for (let index = 0; index < arr.length; index++) {
+        const result = callback(arr[index])
+        results.push(result)
+    }
+    return results
 }
 
 const orderWithPaymentStatus = processOrder(orders, getPaymentStatus)

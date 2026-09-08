@@ -1,4 +1,4 @@
-/**
+/**2
  * An LMS stores assignment scores:
  */
 const scores = [92, 68, 84, 73, 95, 61, 88];
@@ -20,3 +20,54 @@ const scores = [92, 68, 84, 73, 95, 61, 88];
  * 
  * Instead of creating four separate loops, create a reusable function that receives a callback responsible for transforming a score.
  */
+function checkPassing(score: number): void {
+  if (score >= 70) {
+    console.log(`${score} : PASS`);
+  } else {
+    console.log(`${score} : FAIL`);
+  }
+}
+
+function showGrade(score: number) {
+    if (score >= 90) {
+    console.log(`${score} A`);
+  } else if(score >= 80 && score < 90) {
+    console.log(`${score} B`);
+  }else if(score >= 70 && score < 80) {
+    console.log(`${score} C`);
+  }else{
+    console.log(`${score} D`)
+  }
+}
+
+function BonusPointsandExcellenceCheck(score: number): void {
+    const bonusScore = score + 5;
+    console.log(`${score} >> ${bonusScore}`);
+    if(bonusScore>90){
+        console.log("Excellence")
+     }else{
+        console.log("Reguler")
+     }
+}
+
+function processScores(
+  scores: number[],
+  callback: (score: number) => void
+): void {
+  for (const score of scores) {
+    callback(score);
+  }
+}
+
+
+function printScore(score: number): void {
+    console.log(`Score: ${score}`);
+}
+
+
+
+// implementation of callback function
+processScores(scores, printScore);
+processScores(scores, showGrade);
+processScores(scores,checkPassing);
+processScores(scores,BonusPointsandExcellenceCheck);
