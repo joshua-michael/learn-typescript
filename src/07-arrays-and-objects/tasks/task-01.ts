@@ -22,3 +22,7 @@ const students = [
   { name: "Deni", score: 74 },
   { name: "Eka", score: 55 },
 ];
+
+const names = students.map(student => student.name);
+console.log(names);
+
